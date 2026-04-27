@@ -1,7 +1,5 @@
 (function () {
   // Configuración del chatbot
-  const GROQ_API_KEY = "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"; // <-- REEMPLAZA ESTO CON TU API KEY
-
   const SYSTEM_PROMPT = `Eres el asistente de ARE Studio (Agencia de Diseño Web e IA de Adrián Revert Escutia en Algemesí).
 
 REGLA DE ORO: 
@@ -304,19 +302,16 @@ REGLAS IMPORTANTES:
 
     // (Validación eliminada para evitar conflictos)
 
-    // 2. Llamada a la API de Groq
+    // 2. Llamada a nuestro Backend en Vercel
     showLoading();
     try {
-      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      const response = await fetch("/api/chat", {
         method: "POST",
         headers: {
-          "Authorization": "Bearer " + GROQ_API_KEY,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: "llama-3.1-8b-instant", // Usamos el modelo más reciente y rápido de Groq
-          messages: chatHistory,
-          temperature: 0.7
+          messages: chatHistory
         })
       });
 
