@@ -1,6 +1,6 @@
 (function () {
   // Configuración del chatbot
-  const GROQ_API_KEY = "PON_TU_API_AQUI"; // <-- REEMPLAZA ESTO CON TU API KEY
+  const GROQ_API_KEY = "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"; // <-- REEMPLAZA ESTO CON TU API KEY
 
   const SYSTEM_PROMPT = `Eres el asistente de ARE Studio (Agencia de Diseño Web e IA de Adrián Revert Escutia en Algemesí).
 
