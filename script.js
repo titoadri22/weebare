@@ -29,45 +29,45 @@ REGLAS IMPORTANTES:
       position: fixed;
       bottom: 24px;
       left: 24px;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: var(--blue, #185FA5);
-      color: white;
+      width: 58px;
+      height: 58px;
+      border-radius: 2px;
+      background: #adff5c;
+      color: #05130a;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(24, 95, 165, 0.4);
+      box-shadow: 0 4px 20px rgba(173, 255, 92, 0.25);
       z-index: 9999;
-      font-size: 28px;
+      font-size: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: transform 0.2s, background 0.2s;
     }
     #chatbot-btn:hover {
-      transform: scale(1.08) translateY(-3px);
-      background: var(--blue-lt, #378ADD);
+      transform: translateY(-3px);
+      background: #c4ff8a;
     }
     #chatbot-window {
       position: fixed;
-      bottom: 100px;
+      bottom: 96px;
       left: 24px;
       width: 360px;
       height: 520px;
       max-height: calc(100vh - 120px);
-      background: #050c19;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
+      background: #050b14;
+      border: 1px solid rgba(233,240,248,0.14);
+      border-radius: 2px;
       display: flex;
       flex-direction: column;
       z-index: 9999;
       overflow: hidden;
       box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-      transform: translateY(20px) scale(0.95);
+      transform: translateY(20px) scale(0.97);
       opacity: 0;
       pointer-events: none;
       transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      font-family: var(--fb, sans-serif);
+      font-family: var(--fb, 'Manrope', sans-serif);
     }
     #chatbot-window.open {
       transform: translateY(0) scale(1);
@@ -75,15 +75,15 @@ REGLAS IMPORTANTES:
       pointer-events: all;
     }
     #chatbot-header {
-      background: linear-gradient(135deg, #0d2240, #185FA5);
+      background: #0a1420;
       padding: 18px 20px;
       color: white;
-      font-family: var(--fd, sans-serif);
-      font-weight: 700;
+      font-family: var(--fh, 'Space Grotesk', sans-serif);
+      font-weight: 500;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(233,240,248,0.09);
     }
     #chatbot-header-title {
       display: flex;
@@ -93,10 +93,10 @@ REGLAS IMPORTANTES:
     #chatbot-status {
       width: 8px;
       height: 8px;
-      background: #27c93f;
+      background: #adff5c;
       border-radius: 50%;
       display: inline-block;
-      box-shadow: 0 0 8px rgba(39, 201, 63, 0.8);
+      box-shadow: 0 0 8px rgba(173, 255, 92, 0.8);
     }
     #chatbot-close {
       background: rgba(255,255,255,0.1);
@@ -128,7 +128,7 @@ REGLAS IMPORTANTES:
     .chatbot-msg {
       max-width: 85%;
       padding: 12px 16px;
-      border-radius: 12px;
+      border-radius: 3px;
       font-size: 14px;
       line-height: 1.5;
       animation: msg-in 0.3s ease-out;
@@ -145,11 +145,11 @@ REGLAS IMPORTANTES:
       border: 1px solid rgba(255,255,255,0.03);
     }
     .user-msg {
-      background: var(--blue, #185FA5);
-      color: white;
+      background: #5ec2ff;
+      color: #05130a;
       align-self: flex-end;
       border-bottom-right-radius: 2px;
-      box-shadow: 0 4px 15px rgba(24, 95, 165, 0.2);
+      box-shadow: 0 4px 15px rgba(94, 194, 255, 0.2);
     }
     #chatbot-input-area {
       padding: 16px;
@@ -171,15 +171,15 @@ REGLAS IMPORTANTES:
       transition: border-color 0.2s;
     }
     #chatbot-input:focus {
-      border-color: var(--blue, #185FA5);
+      border-color: #adff5c;
     }
     #chatbot-send {
-      background: var(--blue, #185FA5);
-      color: white;
+      background: #adff5c;
+      color: #05130a;
       border: none;
       width: 44px;
       height: 44px;
-      border-radius: 8px;
+      border-radius: 2px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -187,7 +187,7 @@ REGLAS IMPORTANTES:
       transition: background 0.2s, transform 0.1s;
     }
     #chatbot-send:hover {
-      background: var(--blue-lt, #378ADD);
+      background: #c4ff8a;
     }
     #chatbot-send:active {
       transform: scale(0.95);
@@ -223,12 +223,12 @@ REGLAS IMPORTANTES:
   // 2. Inyectar HTML del Chatbot
   const container = document.createElement('div');
   container.innerHTML = `
-    <button id="chatbot-btn">💬</button>
+    <button id="chatbot-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.9 7.3L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg></button>
     <div id="chatbot-window">
       <div id="chatbot-header">
         <div id="chatbot-header-title">
           <span id="chatbot-status"></span>
-          <span>ARE Studio IA</span>
+          <span>ARE STUDIO — AGENTE</span>
         </div>
         <button id="chatbot-close">✕</button>
       </div>
