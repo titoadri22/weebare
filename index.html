@@ -28,8 +28,8 @@
       --navy: #0b1c33;
       --sky: #5ec2ff;
       --sky-dim: #2f6fa8;
-      --acid: #adff5c;
-      --acid-dim: #7fc93f;
+      --acid: #4d9fff;
+      --acid-dim: #2f7fe0;
       --text: #e9f0f8;
       --text-dim: rgba(233, 240, 248, .56);
       --text-faint: rgba(233, 240, 248, .34);
@@ -169,9 +169,9 @@
     }
 
     .btn-fill:hover {
-      background: #c4ff8a;
+      background: #79b8ff;
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(173, 255, 92, .25)
+      box-shadow: 0 10px 30px rgba(77, 159, 255, .25)
     }
 
     .btn-line {
@@ -181,7 +181,7 @@
 
     .btn-line:hover {
       border-color: var(--acid);
-      background: rgba(173, 255, 92, .06)
+      background: rgba(77, 159, 255, .06)
     }
 
     .btn .go {
@@ -448,7 +448,7 @@
       height: 40vw;
       max-width: 600px;
       max-height: 600px;
-      background: radial-gradient(circle, rgba(173, 255, 92, .08), transparent 65%);
+      background: radial-gradient(circle, rgba(77, 159, 255, .08), transparent 65%);
       pointer-events: none
     }
 
@@ -790,7 +790,7 @@
 
     .bcard.feat .bc-mark {
       border-color: var(--acid);
-      background: rgba(173, 255, 92, .06)
+      background: rgba(77, 159, 255, .06)
     }
 
     .bc-badge {
@@ -893,7 +893,7 @@
     }
 
     .bc-bubble.out {
-      background: rgba(173, 255, 92, .1);
+      background: rgba(77, 159, 255, .1);
       color: var(--acid);
       align-self: flex-end;
       text-align: right
@@ -1071,6 +1071,269 @@
       opacity: .9
     }
 
+    /* ══════════ FLOW — cómo funciona ══════════ */
+    .flow {
+      padding: 110px 0;
+      border-top: 1px solid var(--line);
+      background: var(--ink-2)
+    }
+
+    .flow-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 56px
+    }
+
+    .flow-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-bottom: 1px
+    }
+
+    .flow-tab {
+      flex: 1;
+      min-width: 130px;
+      background: var(--ink-2);
+      border: none;
+      padding: 18px 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: background .25s;
+      position: relative;
+      font-family: inherit
+    }
+
+    .flow-tab:hover {
+      background: var(--panel)
+    }
+
+    .flow-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: transparent;
+      transition: background .25s
+    }
+
+    .flow-tab.active {
+      background: var(--panel)
+    }
+
+    .flow-tab.active::after {
+      background: var(--acid)
+    }
+
+    .flow-tab-n {
+      font-family: var(--fm);
+      font-size: 10px;
+      letter-spacing: .06em;
+      color: var(--text-faint);
+      margin-bottom: 6px;
+      display: block
+    }
+
+    .flow-tab-l {
+      font-family: var(--fh);
+      font-size: .92rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      line-height: 1.3
+    }
+
+    .flow-tab.active .flow-tab-l {
+      color: var(--text)
+    }
+
+    .flow-panel {
+      border: 1px solid var(--line);
+      border-top: none;
+      background: var(--ink-2);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 50px;
+      align-items: center;
+      min-height: 300px
+    }
+
+    .flow-panel h3 {
+      font-family: var(--fh);
+      font-weight: 500;
+      font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+      color: var(--text);
+      letter-spacing: -.01em;
+      line-height: 1.25;
+      margin-bottom: 16px
+    }
+
+    .flow-panel p {
+      font-size: .95rem;
+      color: var(--text-dim);
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 460px
+    }
+
+    .flow-visual {
+      border: 1px solid var(--line-2);
+      background: var(--ink);
+      padding: 20px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .flow-vlabel {
+      font-family: var(--fm);
+      font-size: 9.5px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 12px
+    }
+
+    /* mini search result visual */
+    .flow-serp-item {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      margin-bottom: 8px
+    }
+
+    .flow-serp-item.good {
+      border-color: var(--acid-dim);
+      background: rgba(77, 159, 255, .06)
+    }
+
+    .flow-serp-url {
+      font-family: var(--fm);
+      font-size: 9px;
+      color: var(--text-faint);
+      margin-bottom: 3px
+    }
+
+    .flow-serp-title {
+      font-family: var(--fh);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-dim)
+    }
+
+    .flow-serp-item.good .flow-serp-title {
+      color: var(--acid)
+    }
+
+    .flow-serp-warn {
+      font-family: var(--fm);
+      font-size: 9.5px;
+      color: var(--text-faint);
+      text-align: center;
+      border: 1px dashed var(--line-2);
+      padding: 8px;
+      margin-top: 6px
+    }
+
+    /* mini chat visual */
+    .flow-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .flow-bubble {
+      font-family: var(--fm);
+      font-size: 11px;
+      padding: 8px 12px;
+      max-width: 80%;
+      line-height: 1.5
+    }
+
+    .flow-bubble.in {
+      background: rgba(233, 240, 248, .06);
+      color: var(--text-dim);
+      align-self: flex-start
+    }
+
+    .flow-bubble.out {
+      background: rgba(77, 159, 255, .12);
+      color: var(--acid);
+      align-self: flex-end;
+      text-align: right
+    }
+
+    .flow-bubble.pending {
+      font-family: var(--fm);
+      font-size: 9.5px;
+      color: var(--text-faint);
+      align-self: center
+    }
+
+    /* mini calendar visual */
+    .flow-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px
+    }
+
+    .flow-cc {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fm);
+      font-size: 9px;
+      color: var(--text-faint);
+      background: var(--panel)
+    }
+
+    .flow-cc.busy {
+      background: rgba(94, 194, 255, .18);
+      color: var(--text-dim)
+    }
+
+    .flow-cc.new {
+      background: var(--acid);
+      color: #05130a;
+      font-weight: 700
+    }
+
+    /* mini counter visual */
+    .flow-counter {
+      text-align: center
+    }
+
+    .flow-counter b {
+      font-family: var(--fh);
+      font-size: 3rem;
+      font-weight: 500;
+      color: var(--acid);
+      display: block;
+      line-height: 1
+    }
+
+    .flow-counter span {
+      font-family: var(--fm);
+      font-size: 10px;
+      color: var(--text-faint);
+      letter-spacing: .05em;
+      text-transform: uppercase
+    }
+
+    @media(max-width:760px) {
+      .flow-panel {
+        grid-template-columns: 1fr;
+        padding: 28px
+      }
+    }
+
     /* ══════════ TESTIMONIALS ══════════ */
     .testi {
       padding: 110px 0;
@@ -1111,39 +1374,14 @@
     }
 
     .tcard-who {
-      display: flex;
-      align-items: center;
-      gap: 12px;
       padding-top: 18px;
       border-top: 1px solid var(--line)
     }
 
-    .tcard-ph {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--ink-2);
-      border: 1px dashed var(--line-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--fm);
-      font-size: 8px;
-      color: var(--text-faint);
-      text-align: center;
-      flex-shrink: 0
-    }
-
-    .tcard-who b {
-      display: block;
-      font-family: var(--fh);
-      font-size: .9rem;
-      font-weight: 500;
-      color: var(--text)
-    }
-
     .tcard-who span {
-      font-size: .76rem;
+      font-family: var(--fm);
+      font-size: .78rem;
+      letter-spacing: .03em;
       color: var(--text-faint)
     }
 
@@ -1414,13 +1652,13 @@
       font-family: var(--fm);
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 10px 30px rgba(173, 255, 92, .25);
+      box-shadow: 0 10px 30px rgba(77, 159, 255, .25);
       transition: .25s
     }
 
     .waf:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 38px rgba(173, 255, 92, .38)
+      box-shadow: 0 14px 38px rgba(77, 159, 255, .38)
     }
 
     .waf svg {
@@ -1561,6 +1799,7 @@
     </a>
     <div class="nlinks">
       <a href="#servicios">Servicios</a>
+      <a href="#funciona">Cómo funciona</a>
       <a href="#porque">Diferenciales</a>
       <a href="#opiniones">Opiniones</a>
       <a href="#proceso">Proceso</a>
@@ -1571,6 +1810,7 @@
 
   <div class="mmenu" id="mmenu">
     <a href="#servicios" onclick="closeMenu()">Servicios</a>
+    <a href="#funciona" onclick="closeMenu()">Cómo funciona</a>
     <a href="#porque" onclick="closeMenu()">Diferenciales</a>
     <a href="#opiniones" onclick="closeMenu()">Opiniones</a>
     <a href="#proceso" onclick="closeMenu()">Proceso</a>
@@ -1750,12 +1990,29 @@
     </div>
   </section>
 
+  <!-- ══════════ FLOW — cómo funciona ══════════ -->
+  <section class="flow" id="funciona">
+    <div class="wrap">
+      <div class="flow-head">
+        <div class="rv">
+          <div class="eyebrow"><span class="ix">04 /</span>&nbsp;Cómo funciona</div>
+          <h2 class="h2">Así vendo yo:<br><i>paso a paso</i></h2>
+        </div>
+        <p class="lede rv d1">Del paciente que te busca en Google al paciente que sale del chat con la cita ya
+          confirmada — sin que tú muevas un dedo.</p>
+      </div>
+
+      <div class="flow-tabs rv d2" id="flowTabs"></div>
+      <div class="flow-panel rv d2" id="flowPanel"></div>
+    </div>
+  </section>
+
   <!-- ══════════ WHY ══════════ -->
   <section class="why" id="porque">
     <div class="wrap">
       <div class="why-in">
         <div class="why-side rv">
-          <div class="eyebrow"><span class="ix">04 /</span>&nbsp;Por qué yo</div>
+          <div class="eyebrow"><span class="ix">05 /</span>&nbsp;Por qué yo</div>
           <h2 class="h2">No soy una<br>agencia más.</h2>
           <p class="lede" style="margin-top:20px">Cuatro razones por las que trabajar conmigo es distinto a
             contratar a la primera agencia que aparece en Google.</p>
@@ -1803,7 +2060,7 @@
     <div class="wrap">
       <div class="pkg-in">
         <div class="rv">
-          <div class="eyebrow"><span class="ix">05 /</span>&nbsp;El sistema completo</div>
+          <div class="eyebrow"><span class="ix">06 /</span>&nbsp;El sistema completo</div>
           <h2 class="h2">Captar, convertir,<br>retener, <i>reactivar.</i></h2>
           <p class="lede" style="margin-top:20px">El Sistema Combinado no es la suma de las piezas — es un ciclo
             que se retroalimenta solo, mes tras mes.</p>
@@ -1844,7 +2101,7 @@
   <section class="testi" id="opiniones">
     <div class="wrap">
       <div class="rv">
-        <div class="eyebrow"><span class="ix">06 /</span>&nbsp;Opiniones</div>
+        <div class="eyebrow"><span class="ix">07 /</span>&nbsp;Opiniones</div>
         <h2 class="h2">Lo que dicen quienes<br><i>ya lo usan</i></h2>
       </div>
       <div class="testi-grid rv d1">
@@ -1853,8 +2110,7 @@
           <p>Desde que el agente de WhatsApp gestiona las citas fuera de horario, ya no perdemos pacientes que
             escriben de noche. Se nota en la agenda de la semana siguiente.</p>
           <div class="tcard-who">
-            <div class="tcard-ph">FOTO</div>
-            <div><b>Nombre Apellido</b><span>Clínica dental — Algemesí</span></div>
+            <span>Clínica dental — Algemesí</span>
           </div>
         </div>
         <div class="tcard">
@@ -1862,8 +2118,7 @@
           <p>La web nueva se paga sola: ahora aparecemos cuando alguien busca fisioterapeuta en la zona, y eso antes
             no pasaba.</p>
           <div class="tcard-who">
-            <div class="tcard-ph">FOTO</div>
-            <div><b>Nombre Apellido</b><span>Centro de fisioterapia — Alzira</span></div>
+            <span>Centro de fisioterapia — Alzira</span>
           </div>
         </div>
         <div class="tcard">
@@ -1871,8 +2126,7 @@
           <p>Adrián entendió el negocio antes de tocar una línea de código. El presupuesto cerrado desde el primer
             día también ayudó mucho a decidirnos.</p>
           <div class="tcard-who">
-            <div class="tcard-ph">FOTO</div>
-            <div><b>Nombre Apellido</b><span>Negocio local — Valencia</span></div>
+            <span>Negocio local — Valencia</span>
           </div>
         </div>
       </div>
@@ -1885,7 +2139,7 @@
   <section class="process" id="proceso">
     <div class="wrap">
       <div class="rv">
-        <div class="eyebrow"><span class="ix">07 /</span>&nbsp;Cómo trabajamos</div>
+        <div class="eyebrow"><span class="ix">08 /</span>&nbsp;Cómo trabajamos</div>
         <h2 class="h2">De la primera llamada<br>a <i>online y funcionando</i></h2>
       </div>
       <div class="proc-list rv d1">
@@ -1921,7 +2175,7 @@
   <section class="contact" id="contacto">
     <div class="wrap">
       <div class="contact-head rv">
-        <div class="eyebrow"><span class="ix">08 /</span>&nbsp;Hablemos</div>
+        <div class="eyebrow"><span class="ix">09 /</span>&nbsp;Hablemos</div>
         <h2 class="h2">¿Empezamos con<br>tu proyecto?</h2>
         <p class="lede" style="margin:20px auto 0">Cuéntame tu negocio. Respondo en menos de 24 horas con una
           propuesta a medida y sin compromiso.</p>
@@ -2042,6 +2296,102 @@
       });
     }, { threshold: .4 });
     pkgObs.observe(pkgSection);
+
+    // ── FLOW — cómo funciona, paso a paso ──
+    const flowSteps = [
+      { n: '01', l: 'Te busca en Google', v: 'serp-bad' },
+      { n: '02', l: 'Escribe a las 22:00', v: 'chat-no' },
+      { n: '03', l: 'Web que posiciona', v: 'serp-good' },
+      { n: '04', l: 'La IA responde y agenda', v: 'chat-ia' },
+      { n: '05', l: 'Agenda sin huecos', v: 'cal' },
+      { n: '06', l: 'Tú tratas, el sistema capta', v: 'ctr' },
+    ];
+    const flowDetails = [
+      { h: 'Un paciente busca fisioterapeuta en Google', p: 'Busca "fisioterapeuta Alzira" y aparecen tres clínicas. La tuya no. Hace clic en la primera, ve una web profesional con fotos del equipo y pide cita online. Lo has perdido sin llegar a saberlo.', v: 'serp-bad' },
+      { h: 'Escribe por WhatsApp fuera de tu horario', p: 'Son las 22:00. Un paciente con el cuello bloqueado escribe pidiendo cita para mañana. Nadie responde hasta la mañana siguiente. Para entonces ya ha escrito al siguiente fisio que ha encontrado.', v: 'chat-no' },
+      { h: 'Una web que transmite confianza desde el primer segundo', p: 'Tu equipo, tus especialidades, fotos reales del centro. Optimizada para aparecer en búsquedas locales. El paciente la ve y ya confía antes de escribirte.', v: 'serp-good' },
+      { h: 'El agente responde y agenda mientras tú estás en consulta', p: 'El paciente escribe a las 22:00. El agente de IA pregunta la especialidad, muestra huecos disponibles y confirma la cita — sin que tú intervengas. Recordatorio automático 24h antes.', v: 'chat-ia' },
+      { h: 'Tu agenda se llena sola, con menos ausencias', p: 'Pacientes nuevos que antes se perdían por no contestar a tiempo. Recordatorios que reducen las ausencias de última hora. Más huecos ocupados, cada semana.', v: 'cal' },
+      { h: 'Tú tratas pacientes. El sistema capta y agenda.', p: 'Tu web trabaja de noche. El agente responde a cualquier hora. Google te pone en el mapa. Mientras tienes las manos ocupadas con un paciente, el sistema ya está agendando al siguiente.', v: 'ctr' },
+    ];
+
+    function flowVisual(v) {
+      if (v === 'serp-bad') return `<div class="flow-vlabel">Resultados de búsqueda</div>
+        <div class="flow-serp-item"><div class="flow-serp-url">clinicacompetidora.com</div><div class="flow-serp-title">Clínica Competidora — Pide cita</div></div>
+        <div class="flow-serp-item"><div class="flow-serp-url">otraclinica.es</div><div class="flow-serp-title">Otra clínica local</div></div>
+        <div class="flow-serp-warn">Tu clínica no aparece</div>`;
+      if (v === 'chat-no') return `<div class="flow-vlabel">WhatsApp — 22:14</div>
+        <div class="flow-chat">
+          <div class="flow-bubble in">Hola, ¿tenéis hueco para mañana?</div>
+          <div class="flow-bubble in">Tengo el cuello bloqueado 😣</div>
+          <div class="flow-bubble pending">— sin respuesta —</div>
+        </div>`;
+      if (v === 'serp-good') return `<div class="flow-vlabel">Resultados de búsqueda</div>
+        <div class="flow-serp-item good"><div class="flow-serp-url">tuclinica.es</div><div class="flow-serp-title">Tu clínica — Pide cita online</div></div>
+        <div class="flow-serp-item"><div class="flow-serp-url">clinicacompetidora.com</div><div class="flow-serp-title">Clínica Competidora</div></div>`;
+      if (v === 'chat-ia') return `<div class="flow-vlabel">WhatsApp — en vivo</div><div class="flow-chat" id="flowChatWrap"><div class="flow-bubble in">Hola, ¿tenéis hueco para mañana?</div></div>`;
+      if (v === 'cal') {
+        let cells = '';
+        for (let i = 1; i <= 28; i++) {
+          const isNew = i === 8 || i === 14 || i === 21;
+          const isBusy = !isNew && (i % 3 === 0 || i % 5 === 0);
+          cells += `<div class="flow-cc${isNew ? ' new' : isBusy ? ' busy' : ''}">${i}</div>`;
+        }
+        return `<div class="flow-vlabel">Agenda del mes</div><div class="flow-cal-grid">${cells}</div>`;
+      }
+      if (v === 'ctr') return `<div class="flow-counter"><b id="flowCounter">0</b><span>Pacientes nuevos<br>vía web + IA / mes</span></div>`;
+      return '';
+    }
+
+    let flowActive = 0;
+    function renderFlow() {
+      document.getElementById('flowTabs').innerHTML = flowSteps.map((s, i) =>
+        `<button class="flow-tab${i === flowActive ? ' active' : ''}" onclick="selectFlow(${i})">
+          <span class="flow-tab-n">PASO ${s.n}</span>
+          <span class="flow-tab-l">${s.l}</span>
+        </button>`
+      ).join('');
+      const d = flowDetails[flowActive];
+      document.getElementById('flowPanel').innerHTML =
+        `<div><h3>${d.h}</h3><p>${d.p}</p></div><div class="flow-visual">${flowVisual(d.v)}</div>`;
+
+      if (d.v === 'chat-ia') {
+        const seq = [
+          { t: 700, cls: 'out', txt: 'Sí, tengo un hueco a las 17:30. ¿Te va bien?' },
+          { t: 1400, cls: 'in', txt: 'Perfecto 🙏' },
+          { t: 2000, cls: 'out', txt: '¿Nombre para la cita?' },
+        ];
+        seq.forEach(m => {
+          setTimeout(() => {
+            const w = document.getElementById('flowChatWrap');
+            if (!w) return;
+            const b = document.createElement('div');
+            b.className = `flow-bubble ${m.cls}`;
+            b.style.opacity = '0';
+            b.style.transition = '.4s';
+            b.textContent = m.txt;
+            w.appendChild(b);
+            requestAnimationFrame(() => b.style.opacity = '1');
+          }, m.t);
+        });
+        setTimeout(() => {
+          const w = document.getElementById('flowChatWrap');
+          if (!w) return;
+          const b = document.createElement('div');
+          b.className = 'flow-bubble pending';
+          b.style.color = 'var(--acid)';
+          b.textContent = '✓ Cita confirmada — agente IA';
+          w.appendChild(b);
+        }, 2600);
+      }
+      if (d.v === 'ctr') {
+        let n = 0;
+        const el = document.getElementById('flowCounter');
+        const t = setInterval(() => { n++; if (el) el.textContent = n; if (n >= 34) clearInterval(t) }, 40);
+      }
+    }
+    function selectFlow(i) { flowActive = i; renderFlow(); }
+    renderFlow();
   </script>
   <script src="script.js"></script>
 </body>

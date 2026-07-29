@@ -32,11 +32,11 @@ REGLAS IMPORTANTES:
       width: 58px;
       height: 58px;
       border-radius: 2px;
-      background: #adff5c;
+      background: #4d9fff;
       color: #05130a;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(173, 255, 92, 0.25);
+      box-shadow: 0 4px 20px rgba(77, 159, 255, 0.25);
       z-index: 9999;
       font-size: 24px;
       display: flex;
@@ -46,7 +46,7 @@ REGLAS IMPORTANTES:
     }
     #chatbot-btn:hover {
       transform: translateY(-3px);
-      background: #c4ff8a;
+      background: #79b8ff;
     }
     #chatbot-window {
       position: fixed;
@@ -93,10 +93,10 @@ REGLAS IMPORTANTES:
     #chatbot-status {
       width: 8px;
       height: 8px;
-      background: #adff5c;
+      background: #4d9fff;
       border-radius: 50%;
       display: inline-block;
-      box-shadow: 0 0 8px rgba(173, 255, 92, 0.8);
+      box-shadow: 0 0 8px rgba(77, 159, 255, 0.8);
     }
     #chatbot-close {
       background: rgba(255,255,255,0.1);
@@ -171,10 +171,10 @@ REGLAS IMPORTANTES:
       transition: border-color 0.2s;
     }
     #chatbot-input:focus {
-      border-color: #adff5c;
+      border-color: #4d9fff;
     }
     #chatbot-send {
-      background: #adff5c;
+      background: #4d9fff;
       color: #05130a;
       border: none;
       width: 44px;
@@ -187,7 +187,7 @@ REGLAS IMPORTANTES:
       transition: background 0.2s, transform 0.1s;
     }
     #chatbot-send:hover {
-      background: #c4ff8a;
+      background: #79b8ff;
     }
     #chatbot-send:active {
       transform: scale(0.95);
